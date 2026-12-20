@@ -171,9 +171,7 @@ module.exports = plugin.defineWindow((ctx) => {
         if (!sessionId || !name) return;
         let opened = null;
         try {
-            // Reuse the session's existing terminal (wherever the user keeps it)
-            // instead of forcing a new one into the host's default placement.
-            opened = await Terminal.OpenAsync(sessionId);
+            opened = await Terminal.OpenAsync(sessionId, true);
         } catch (_err) {
             opened = null;
         }
