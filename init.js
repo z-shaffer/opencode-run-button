@@ -58,6 +58,27 @@ module.exports = plugin.defineWindow((ctx) => {
     // Script discovery
     // ---------------------------------------------------------------------
 
+    function isRunnable(name) {
+        const lower = String(name).toLowerCase();
+        const dot = lower.lastIndexOf(".");
+        if (dot <= 0) return true; // no extension: treat as an executable script
+        const ext = lower.slice(dot);
+        return [
+            ".ps1",
+            ".sh",
+            ".bash",
+            ".bat",
+            ".cmd",
+            ".py",
+            ".js",
+            ".mjs",
+            ".cjs",
+            ".ts",
+            ".rb",
+            ".pl",
+        ].indexOf(ext) !== -1;
+    }
+
     async function scriptNames() {
         try {
             const entries = (await Workspace.ListDirAsync("scripts")) || [];
@@ -65,6 +86,7 @@ module.exports = plugin.defineWindow((ctx) => {
             for (let i = 0; i < entries.length; i++) {
                 const e = entries[i];
                 if (!e || e.isDir) continue;
+                if (!isRunnable(e.name)) continue;
                 names.push(e.name);
             }
             names.sort();
