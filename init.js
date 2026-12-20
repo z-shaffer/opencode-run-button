@@ -147,6 +147,26 @@ module.exports = plugin.defineWindow((ctx) => {
         }
     }
 
+    function delay(seconds) {
+        return new Promise((resolve) => {
+            task.delay(seconds, resolve);
+        });
+    }
+
+    function listedTerminalId(sessionId) {
+        try {
+            const list = Terminal.List(sessionId) || [];
+            for (let i = 0; i < list.length; i++) {
+                if (list[i] && typeof list[i].id === "string" && list[i].id.length > 0) {
+                    return list[i].id;
+                }
+            }
+        } catch (_err) {
+            // No terminals listed.
+        }
+        return "";
+    }
+
     async function runScript(sessionId, name) {
         if (!sessionId || !name) return;
         let opened = null;
@@ -155,16 +175,20 @@ module.exports = plugin.defineWindow((ctx) => {
         } catch (_err) {
             opened = null;
         }
-        const id = opened && typeof opened.id === "string" ? opened.id : "";
-        if (!id) {
-            Toast.Error(t("run.failed"), t("run.noTerminal"));
-            return;
-        }
+        // The id can arrive late (the terminal starts asynchronously), so
+        // retry both the id lookup and the attach before giving up.
+        let id = opened && typeof opened.id === "string" ? opened.id : "";
         let pty = null;
-        try {
-            pty = Terminal.Attach(id);
-        } catch (_err) {
-            pty = null;
+        for (let i = 0; i < 16 && !pty; i++) {
+            if (!id) id = listedTerminalId(sessionId);
+            if (id) {
+                try {
+                    pty = Terminal.Attach(id);
+                } catch (_err) {
+                    pty = null;
+                }
+            }
+            if (!pty) await delay(0.25);
         }
         if (!pty) {
             Toast.Error(t("run.failed"), t("run.noTerminal"));
