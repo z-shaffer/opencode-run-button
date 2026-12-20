@@ -31,7 +31,7 @@ The command is chosen from the file extension: `.ps1` runs as `.\scripts\name.ps
 
 - **Placement:** `session.header`, at the end of the header before the usage numbers.
 - **Picker:** the arrow opens the app menu with one row per file in `scripts/` (a check mark on the current one). The choice is saved in the plugin store.
-- **Run:** calls `Terminal.OpenAsync(sessionId, true)` and writes the command into that terminal. If no script is selected yet, Run opens the picker first.
+- **Run:** shows the session's terminal (reusing the one you already have open, wherever you keep it) via `Terminal.OpenAsync` and writes the command into it. If no script is selected yet, Run opens the picker first.
 - **Command:** `Run script: Run` does the same from the command palette.
 
 ## Data sources
