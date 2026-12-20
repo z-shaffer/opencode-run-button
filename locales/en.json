@@ -1,0 +1,15 @@
+{
+  "title": "Run script",
+
+  "run.button": "Run",
+  "run.help": "Run a script from the scripts folder",
+  "run.helpScript": "Run {{script}}",
+  "run.pick": "Choose a script",
+  "run.noScripts": "No scripts found",
+  "run.running": "Running {{script}}",
+  "run.failed": "Run failed",
+  "run.noTerminal": "Couldn't open a terminal",
+
+  "commands.runTitle": "Run script: Run",
+  "commands.runDescription": "Run the selected script from the scripts folder"
+}

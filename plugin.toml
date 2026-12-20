@@ -1,0 +1,11 @@
+#:schema ../plugin.schema.json
+id = "run-button"
+name = "Run script"
+version = "1.0.0"
+contract = "1.22"
+entry = "init.js"
+description = "A green Run button in the session header that runs a script from your project's scripts folder"
+authors = ["z-shaffer"]
+homepage = "https://github.com/z-shaffer/opencode-run-button"
+license = "MIT"
+capabilities = ["terminal"]
